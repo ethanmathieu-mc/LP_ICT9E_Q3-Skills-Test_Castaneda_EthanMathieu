@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Test</title>
+    <style>
+
+.main-box {
+  display: flex; 
+  width: 50%;    
+  height: 620px; 
+  margin: 50px auto; 
+  border: 2px solid #6da0b1; 
+  overflow: hidden; 
+  border-radius: 3%;
+}
+
+.side {
+  flex: 1; 
+  padding: 20px;
+}
+
+.left-side {
+  background-color: #6ca0af;
+}
+
+.right-side {
+  background-color: #6ca0af;
+}
+
+
+</style>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"rel="stylesheet">
+</head>
+<body style="background-color: darkslategray;">
+
+    
+ <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+
+        <div class="container-fluid">
+
+           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar"> 
+                <span class="navbar-toggler-icon"></span>
+           </button>
+
+           <div class="collapse navbar-collapse" id="mynavbar">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"> <a class="nav-link" href="index.html" target="_self"> Shop </a>
+                        </li>
+                        <li class="nav-item"> <a class="nav-link" href="about.html" target="_self"> Locate </a>
+                        </li>
+                    </ul>
+
+
+              <form class="d-flex"> 
+                    <input class="form-control me-2" type="text" placeholder="Search"> 
+                    <button class="btn btn-primary" type="button"> Create Account </button>
+
+              </form>
+           </div>
+            </nav>
+
+        <div class="main-box">
+            <div class="side left-side">
+              <br> <br> <br> <br> <br> <br> <br>
+                <img src="nobg.png" style="width: 100px; height: 100px; margin-left: 120px; margin-top: 50px;" id="imagePreview"> 
+                <div class="upload-box">
+   <input type="file" id="fileInput" style="margin-left: 65px;"/>
+   <script>
+   const fileInput = document.getElementById('fileInput');
+const imagePreview = document.getElementById('imagePreview');
+
+fileInput.addEventListener('change', function() {
+    const file = this.files[0]; 
+
+    if (file) {
+        
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            imagePreview.src = e.target.result; 
+            imagePreview.style.display = 'block'; 
+        }
+        
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+</div>
+        </div>
+             <div class="side right-side">
+                <h2>Registration</h2>
+                <form onsubmit="return showAlert()">
+                  <h6 style="color: white;"> First Name </h6>
+                    <input type="text" class="form-control" placeholder="Jane">
+                  <h6 style="color: white;"> Last Name </h6>
+                    <input type="text" class="form-control" placeholder="Doe">
+                  <h6 style="color: white;"> Age </h6>
+                    <input type="text" class="form-control">
+                  <h6 style="color: white;"> Contact Number </h6>
+                    <input type="text" class="form-control">
+                  <h6 style="color: white;"> Email </h6>
+                    <input type="text" class="form-control" placeholder="sample@gmail.com">
+                  <h6 style="color: white;"> Username </h6>
+                    <input type="text" class="form-control" placeholder="sample">
+                  <h6 style="color: white;"> Password </h6>
+                    <input type="password" class="form-control">
+                  <form action="/submit-form" method="POST">
+                    <br>
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms" >I agree to the <a href="/terms" target="_blank">Terms and Service</a></label>
+                    <br>
+                    <input type="submit" value="Submit">
+</form>
+      <script>
+        function showAlert() {
+            alert("Thank you for creating your account!");
+            return true; 
+        }
+    </script>
+        </div>
+</div>
+</body>
+</html>
